@@ -5,16 +5,12 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
 
 
-# ==========================================
-# LOAD EMBEDDING MODEL
-# ==========================================
+
 
 model = SentenceTransformer('all-MiniLM-L6-v2')
 
 
-# ==========================================
-# EXTRACT TEXT FROM PDF
-# ==========================================
+
 
 def extract_text_from_pdf(pdf_path):
 
@@ -32,9 +28,7 @@ def extract_text_from_pdf(pdf_path):
     return full_text
 
 
-# ==========================================
-# CHUNK TEXT
-# ==========================================
+
 
 def chunk_text(text):
 
@@ -48,9 +42,7 @@ def chunk_text(text):
     return chunks
 
 
-# ==========================================
-# CREATE EMBEDDINGS
-# ==========================================
+
 
 def create_embeddings(chunks):
 
@@ -59,9 +51,7 @@ def create_embeddings(chunks):
     return embeddings
 
 
-# ==========================================
-# CREATE VECTOR DATABASE
-# ==========================================
+
 
 def create_vector_store(chunks, embeddings):
 
@@ -80,9 +70,7 @@ def create_vector_store(chunks, embeddings):
     return collection
 
 
-# ==========================================
-# RETRIEVE RELEVANT CHUNKS
-# ==========================================
+
 
 def retrieve_chunks(collection, query, n_results=3):
 
@@ -99,8 +87,3 @@ def retrieve_chunks(collection, query, n_results=3):
 
 
 
-if __name__ == "__main__":
-
-    pdf_path = "data/sample.pdf"
-
-    query = input("\nAsk your question: ")

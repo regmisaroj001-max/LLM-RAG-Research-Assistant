@@ -9,44 +9,28 @@ from retrieval_test import  (
 )
 
 
-# ==========================================
-# MAIN RAG FUNCTION
-# ==========================================
 
 def ask_question(pdf_path, query):
 
     print("\nProcessing PDF...")
-
-    # --------------------------------------
-    # STEP 1: EXTRACT TEXT
-    # --------------------------------------
 
     text = extract_text_from_pdf(pdf_path)
 
     print("Text extraction complete.")
 
 
-    # --------------------------------------
-    # STEP 2: CHUNK TEXT
-    # --------------------------------------
 
     chunks = chunk_text(text)
 
     print(f"Created {len(chunks)} chunks.")
 
 
-    # --------------------------------------
-    # STEP 3: CREATE EMBEDDINGS
-    # --------------------------------------
-
     embeddings = create_embeddings(chunks)
 
     print("Embeddings generated.")
 
 
-    # --------------------------------------
-    # STEP 4: CREATE VECTOR STORE
-    # --------------------------------------
+    
 
     collection = create_vector_store(
         chunks,
@@ -56,9 +40,7 @@ def ask_question(pdf_path, query):
     print("Vector database created.")
 
 
-    # --------------------------------------
-    # STEP 5: RETRIEVE RELEVANT CHUNKS
-    # --------------------------------------
+    
 
     retrieved_chunks = retrieve_chunks(
         collection,
@@ -68,17 +50,10 @@ def ask_question(pdf_path, query):
     print("Relevant chunks retrieved.")
 
 
-    # --------------------------------------
-    # STEP 6: BUILD CONTEXT
-    # --------------------------------------
-
     context = "\n\n".join(retrieved_chunks)
 
 
-    # --------------------------------------
-    # STEP 7: CREATE PROMPT
-    # --------------------------------------
-
+  
     prompt = f"""
 You are a research assistant.
 
@@ -95,9 +70,6 @@ Question:
 """
 
 
-    # --------------------------------------
-    # STEP 8: SEND TO LLAMA 3
-    # --------------------------------------
 
     print("Generating answer with Llama 3...")
 
@@ -121,9 +93,7 @@ Question:
     return final_answer
 
 
-# ==========================================
-# TESTING THE PIPELINE
-# ==========================================
+
 
 if __name__ == "__main__":
 
@@ -136,8 +106,8 @@ if __name__ == "__main__":
         query
     )
 
-    print("\n===================================")
+    print()
     print("FINAL ANSWER")
-    print("===================================\n")
+    print()
 
     print(answer)

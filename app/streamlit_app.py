@@ -4,16 +4,8 @@ import os
 from rag_pipeline import ask_question
 
 
-# ==========================================
-# PAGE TITLE
-# ==========================================
-
 st.title("LLM + RAG Research Assistant")
 
-
-# ==========================================
-# PDF UPLOAD
-# ==========================================
 
 uploaded_file = st.file_uploader(
     "Upload a PDF",
@@ -21,26 +13,18 @@ uploaded_file = st.file_uploader(
 )
 
 
-# ==========================================
-# QUESTION INPUT
-# ==========================================
 
 query = st.text_input(
     "Ask a question about the PDF"
 )
 
 
-# ==========================================
-# GENERATE ANSWER
-# ==========================================
 
 if st.button("Generate Answer"):
 
     if uploaded_file is not None and query != "":
 
-        # ----------------------------------
-        # SAVE PDF LOCALLY
-        # ----------------------------------
+        
 
         os.makedirs("data", exist_ok=True)
 
@@ -53,9 +37,7 @@ if st.button("Generate Answer"):
             f.write(uploaded_file.getbuffer())
 
 
-        # ----------------------------------
-        # RUN RAG PIPELINE
-        # ----------------------------------
+        
 
         with st.spinner("Generating answer..."):
 
@@ -65,9 +47,7 @@ if st.button("Generate Answer"):
             )
 
 
-        # ----------------------------------
-        # DISPLAY ANSWER
-        # ----------------------------------
+       
 
         st.subheader("Answer")
 
