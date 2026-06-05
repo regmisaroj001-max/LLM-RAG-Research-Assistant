@@ -1,6 +1,6 @@
 import ollama
 
-from retrieval_test import  (
+from retrieval import  (
     extract_text_from_pdf,
     chunk_text,
     create_embeddings,
